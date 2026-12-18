@@ -1,0 +1,24 @@
+[Unit]
+Description=Watch GT 2 Telegram bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=watchgt2
+WorkingDirectory=/opt/watch-gt2
+Environment=HOME=/var/lib/watch-gt2
+Environment=PATH=/var/lib/watch-gt2/runtime/node_modules/.bin:/usr/bin:/bin
+EnvironmentFile=/var/lib/watch-gt2/.env
+ExecStart=/var/lib/watch-gt2/runtime/node_modules/.bin/node /opt/watch-gt2/bot.mjs
+Restart=on-failure
+RestartSec=8
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/watch-gt2
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

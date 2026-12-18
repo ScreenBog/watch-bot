@@ -1,0 +1,10 @@
+.env
+.env.*
+node_modules/
+.codex/
+.ssh/
+*.pem
+*.key
+*.log
+*.zip
+.DS_Store
